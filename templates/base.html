@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Sahiwal Connect{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Poppins', sans-serif; }
+        :root {
+            --primary: #1a73e8;
+            --secondary: #34a853;
+            --danger: #ea4335;
+        }
+        body { background: #f8f9fa; }
+
+        .navbar {
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+        }
+        .navbar-brand { font-size: 1.5rem; font-weight: 700; color: white !important; }
+        .nav-link { color: rgba(255,255,255,0.9) !important; font-weight: 500; }
+        .nav-link:hover { color: white !important; }
+
+        .emergency-bar {
+            background: linear-gradient(90deg, #ea4335, #c62828);
+            padding: 8px 0;
+            color: white;
+            font-size: 0.85rem;
+        }
+        .emergency-bar a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: 600;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+            color: white;
+            padding: 70px 0;
+        }
+        .search-box {
+            background: white;
+            border-radius: 50px;
+            padding: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+        }
+        .search-box input {
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            padding: 5px 15px;
+            flex: 1;
+            background: transparent;
+        }
+        .search-box button { border-radius: 50px !important; padding: 8px 25px; }
+
+        .category-card {
+            border: none;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            color: inherit;
+        }
+        .category-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 15px;
+        }
+
+        .provider-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        .provider-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .provider-photo {
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #1a73e8;
+        }
+        .provider-placeholder {
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+        }
+        .stars { color: #ffc107; }
+
+        footer {
+            background: #1e1e2e;
+            color: #aaa;
+            padding: 40px 0 20px;
+        }
+        footer h6 { color: white; font-weight: 600; }
+        footer a { color: #aaa; text-decoration: none; }
+        footer a:hover { color: white; }
+
+        .section-title { font-size: 1.8rem; font-weight: 700; color: #1e1e2e; }
+        .btn-primary { background: #1a73e8; border: none; }
+        .btn-primary:hover { background: #0d47a1; }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- Emergency Bar -->
+<div class="emergency-bar">
+    <div class="container d-flex align-items-center flex-wrap">
+        <span class="me-3"><i class="fas fa-exclamation-triangle"></i> <strong>Emergency:</strong></span>
+        {% for emergency in emergencies %}
+        <a href="tel:{{ emergency.number }}">
+            <i class="fas fa-phone"></i> {{ emergency.name }}: {{ emergency.number }}
+        </a>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <i class="fas fa-map-marker-alt me-2"></i>Sahiwal Connect
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon" style="filter:invert(1)"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="/"><i class="fas fa-home me-1"></i>Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="/services/"><i class="fas fa-th me-1"></i>Services</a></li>
+                {% if user.is_authenticated %}
+                <li class="nav-item"><a class="nav-link" href="/bookings/my/"><i class="fas fa-calendar me-1"></i>My Bookings</a></li>
+                <li class="nav-item"><a class="nav-link" href="/accounts/logout/"><i class="fas fa-sign-out-alt me-1"></i>Logout</a></li>
+                {% else %}
+                <li class="nav-item"><a class="nav-link" href="/accounts/login/"><i class="fas fa-sign-in-alt me-1"></i>Login</a></li>
+                <li class="nav-item"><a class="nav-link" href="/accounts/register/"><i class="fas fa-user-plus me-1"></i>Register</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Messages -->
+{% if messages %}
+<div class="container mt-3">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- Main Content -->
+{% block content %}{% endblock %}
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <h6><i class="fas fa-map-marker-alt me-2"></i>Sahiwal Connect</h6>
+                <p style="font-size:0.9rem">Sahiwal city ki tamam services ek jagah pe. Local service providers ko asani se dhundein.</p>
+            </div>
+            <div class="col-md-4 mb-3">
+                <h6>Quick Links</h6>
+                <div><a href="/"><i class="fas fa-chevron-right me-1"></i>Home</a></div>
+                <div><a href="/services/"><i class="fas fa-chevron-right me-1"></i>All Services</a></div>
+                <div><a href="/accounts/register/"><i class="fas fa-chevron-right me-1"></i>Register</a></div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <h6>Emergency Numbers</h6>
+                {% for e in emergencies %}
+                <div><a href="tel:{{ e.number }}"><i class="fas fa-phone me-1"></i>{{ e.name }}: {{ e.number }}</a></div>
+                {% endfor %}
+            </div>
+        </div>
+        <hr style="border-color:#444">
+        <p class="text-center mb-0" style="font-size:0.85rem">© 2025 Sahiwal Connect. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

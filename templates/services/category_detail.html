@@ -1,0 +1,56 @@
+﻿{% extends 'base.html' %}
+{% block title %}{{ category.name }} - Sahiwal Connect{% endblock %}
+{% block content %}
+<div class='container my-5'>
+    <nav aria-label='breadcrumb'>
+        <ol class='breadcrumb'>
+            <li class='breadcrumb-item'><a href='/'>Home</a></li>
+            <li class='breadcrumb-item'><a href='/services/'>Services</a></li>
+            <li class='breadcrumb-item active'>{{ category.name }}</li>
+        </ol>
+    </nav>
+    <h2 class='section-title mb-2'><i class='fas {{ category.icon }} me-2'></i>{{ category.name }}</h2>
+    <p class='text-muted mb-4'>{{ category.description }}</p>
+    {% for subcategory in subcategories %}
+    <div class='mb-5'>
+        <h4 class='fw-bold mb-3 border-bottom pb-2'>{{ subcategory.name }}</h4>
+        <div class='row g-4'>
+            {% for provider in subcategory.providers.all %}
+            {% if provider.is_active %}
+            <div class='col-md-6 col-lg-4'>
+                <div class='provider-card card p-4 h-100'>
+                    <div class='d-flex align-items-center mb-3'>
+                        {% if provider.photo %}
+                        <img src='{{ provider.photo.url }}' class='provider-photo me-3'>
+                        {% else %}
+                        <div class='provider-placeholder me-3'><i class='fas fa-user'></i></div>
+                        {% endif %}
+                        <div>
+                            <h6 class='mb-1 fw-bold'>{{ provider.name }}</h6>
+                            <small class='text-muted'>{{ provider.subcategory.name }}</small><br>
+                            {% if provider.is_verified %}<span class='badge bg-success' style='font-size:0.7rem'>✅ Verified</span>{% endif %}
+                        </div>
+                    </div>
+                    <div class='mb-2'><i class='fas fa-map-marker-alt text-danger me-1'></i><small>{{ provider.address }}</small></div>
+                    <div class='mb-2'><i class='fas fa-clock text-primary me-1'></i><small>{{ provider.available_from|time:'g:i A' }} - {{ provider.available_to|time:'g:i A' }}</small>{% if provider.off_day %}<small class='text-muted'> (Off: {{ provider.off_day }})</small>{% endif %}</div>
+                    <div class='mb-3'>
+                        {% if provider.availability == 'available' %}<span class='badge bg-success'>✅ Available</span>
+                        {% elif provider.availability == 'busy' %}<span class='badge bg-danger'>🔴 Busy</span>
+                        {% else %}<span class='badge bg-secondary'>⛔ Off Today</span>{% endif %}
+                        <span class='badge bg-light text-dark ms-1'>{{ provider.experience_years }} yrs</span>
+                    </div>
+                    <div class='mt-auto d-flex gap-2'>
+                        <a href='/services/provider/{{ provider.id }}/' class='btn btn-primary btn-sm flex-fill'><i class='fas fa-eye me-1'></i>View</a>
+                        <a href='tel:{{ provider.phone }}' class='btn btn-success btn-sm flex-fill'><i class='fas fa-phone me-1'></i>Call</a>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            {% empty %}
+            <div class='col-12'><p class='text-muted'>Is category mein abhi koi provider nahi hai.</p></div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
